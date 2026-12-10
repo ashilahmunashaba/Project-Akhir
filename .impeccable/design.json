@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T14:53:31Z",
+  "title": "Design System: DEARLY",
+  "extensions": {
+    "colorMeta": {
+      "dispatch": {
+        "role": "primary",
+        "displayName": "Dispatch Red",
+        "canonical": "#c43b29",
+        "tonalRamp": ["#2a0906", "#5c160e", "#8c2618", "#c43b29", "#d7614f", "#e69789", "#f2c8bf", "#fbece8"]
+      },
+      "dispatch-deep": {
+        "role": "primary",
+        "displayName": "Dispatch Red Deep",
+        "canonical": "#9e2e20",
+        "tonalRamp": ["#230704", "#4c130d", "#742116", "#9e2e20", "#bd573f", "#d78a75", "#ecb9aa", "#f9e6df"]
+      },
+      "postal": {
+        "role": "secondary",
+        "displayName": "Postal Blue",
+        "canonical": "#2457a6",
+        "tonalRamp": ["#06152e", "#0d2a55", "#174080", "#2457a6", "#4a78be", "#789bd3", "#aabfe7", "#dde6f6"]
+      },
+      "postal-deep": {
+        "role": "secondary",
+        "displayName": "Postal Blue Deep",
+        "canonical": "#183d78",
+        "tonalRamp": ["#050f22", "#0a1e40", "#112d5c", "#183d78", "#3b6196", "#6888bb", "#9db2d7", "#d8e2f1"]
+      },
+      "ink": {
+        "role": "tertiary",
+        "displayName": "Ink Navy",
+        "canonical": "#10233b",
+        "tonalRamp": ["#02060b", "#07111e", "#0b192b", "#10233b", "#2c3e56", "#55677c", "#8e9bab", "#d0d6dd"]
+      },
+      "ink-deep": {
+        "role": "tertiary",
+        "displayName": "Ink Navy Deep",
+        "canonical": "#08172a",
+        "tonalRamp": ["#010307", "#040b15", "#061121", "#08172a", "#1c3048", "#3c536e", "#73859a", "#c4cdd7"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#4a576a",
+        "tonalRamp": ["#0d1117", "#1b2230", "#2f3949", "#4a576a", "#687487", "#8b96a5", "#b4bcc7", "#e3e7eb"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Kraft Paper",
+        "canonical": "#f1e6d2",
+        "tonalRamp": ["#4a3e2c", "#756345", "#a18a64", "#c8b08a", "#f1e6d2", "#f6eddd", "#faf5ea", "#fdfaf4"]
+      },
+      "paper-bright": {
+        "role": "neutral",
+        "displayName": "Bright Paper",
+        "canonical": "#fbf4e7",
+        "tonalRamp": ["#5c4e37", "#8d7855", "#b9a47c", "#dccba9", "#fbf4e7", "#fcf8ee", "#fdfbf4", "#fffefa"]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Paper",
+        "canonical": "#e5d5b8",
+        "tonalRamp": ["#45391f", "#705c34", "#9d8451", "#c3a97f", "#e5d5b8", "#eddfc8", "#f4ead8", "#faf5ea"]
+      },
+      "paper-pearl": {
+        "role": "neutral",
+        "displayName": "Pearl White",
+        "canonical": "#fffdf7",
+        "tonalRamp": ["#5c5745", "#8b8571", "#b9b39f", "#ddd8cb", "#fffdf7", "#fffefa", "#ffffff", "#ffffff"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Registration Line",
+        "canonical": "#b9a78d",
+        "tonalRamp": ["#3a3024", "#62523b", "#8d785c", "#b9a78d", "#cbbba1", "#ded2bd", "#eee7d8", "#f8f4ea"]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Registration Line",
+        "canonical": "#8a765d",
+        "tonalRamp": ["#2c2419", "#4e402b", "#6d5a42", "#8a765d", "#a39076", "#bdae97", "#d6cbb9", "#ece6da"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Home headline only; compressed and industrial." },
+      "headline": { "displayName": "Headline", "purpose": "Section and page titles." },
+      "feature": { "displayName": "Feature", "purpose": "Large editorial numerals and feature statements." },
+      "section": { "displayName": "Section", "purpose": "Secondary section titles." },
+      "title": { "displayName": "Title", "purpose": "Card titles and panel headings." },
+      "subtitle": { "displayName": "Subtitle", "purpose": "Lead lines under page titles." },
+      "body": { "displayName": "Body", "purpose": "Prose, form help, and descriptions." },
+      "small": { "displayName": "Small", "purpose": "Denser copy in cards, rows, and editor panels." },
+      "label": { "displayName": "Label", "purpose": "Serials, form heads, navigation, filters, and metadata." }
+    },
+    "shadows": [
+      { "name": "counter-lift", "value": "0 8px 18px -18px rgba(8, 23, 42, 0.9)", "purpose": "Sticky header after scroll." },
+      { "name": "form-lift", "value": "0 24px 44px -26px rgba(8, 23, 42, 0.78), 0 10px 20px -16px rgba(196, 59, 41, 0.55)", "purpose": "Home dispatch slip." },
+      { "name": "specimen-lift", "value": "0 18px 34px -22px rgba(36, 87, 166, 0.75)", "purpose": "Stamped sample card." },
+      { "name": "hover-lift", "value": "0 14px 28px -18px rgba(8, 23, 42, 0.74)", "purpose": "Catalog row on hover." },
+      { "name": "modal-lift", "value": "0 26px 48px -28px rgba(196, 59, 41, 0.68)", "purpose": "Focused preview dialog." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.2, 0.8, 0.2, 1)", "purpose": "Default easing for state transitions." },
+      { "name": "duration-fast", "value": "150ms", "purpose": "Hover and focus transitions." },
+      { "name": "duration-standard", "value": "260ms", "purpose": "Panel and route transitions." }
+    ],
+    "breakpoints": [
+      { "name": "lg", "value": "1080px" },
+      { "name": "md", "value": "900px" },
+      { "name": "sm", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The red rubber-stamp action for the home form and header CTA.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Buat Kartu</button>",
+      "css": ".ds-btn-primary { position: relative; min-height: 50px; padding: 0.85rem 1.35rem; border: 1px solid var(--color-ink); border-radius: var(--radius-sm); background: var(--color-dispatch); color: var(--color-paper-pearl); font-family: var(--font-mono); font-size: 0.94rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; box-shadow: 0 12px 24px -14px rgba(8,23,42,0.72); transition: background-color 150ms cubic-bezier(0.2,0.8,0.2,1), transform 150ms cubic-bezier(0.2,0.8,0.2,1); } .ds-btn-primary::after { content: ''; position: absolute; top: -1px; right: -1px; width: 9px; height: 9px; background: var(--color-paper-bright); } .ds-btn-primary:hover { background: var(--color-dispatch-deep); transform: translateY(-2px); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-postal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet paper action with an ink rule.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Lihat Cara Kerja</button>",
+      "css": ".ds-btn-secondary { position: relative; min-height: 50px; padding: 0.85rem 1.35rem; border: 1px solid var(--color-ink); border-radius: var(--radius-sm); background: var(--color-paper-bright); color: var(--color-ink); font-family: var(--font-mono); font-size: 0.94rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0.8,0.2,1), transform 150ms cubic-bezier(0.2,0.8,0.2,1); } .ds-btn-secondary::after { content: ''; position: absolute; top: -1px; right: -1px; width: 9px; height: 9px; background: var(--color-dispatch); } .ds-btn-secondary:hover { background: var(--color-paper-deep); transform: translateY(-2px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-postal); outline-offset: 3px; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Pearl form field with a printed mono label.",
+      "html": "<label class=\"ds-field\"><span>Nama penerima</span><input class=\"ds-input\" type=\"text\" placeholder=\"Nama penerima\" /></label>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; } .ds-field > span { color: var(--color-ink); font-family: var(--font-mono); font-size: 0.94rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; } .ds-input { width: 100%; min-height: 46px; padding: 0.65rem 0.75rem; border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-paper-pearl); color: var(--color-ink); font-family: var(--font-body); font-size: 0.94rem; } .ds-input::placeholder { color: #687586; } .ds-input:focus-visible { outline: 2px solid var(--color-postal); outline-offset: 1px; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Mono link on the navy counter strip.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Navigasi utama\"><a class=\"ds-nav-link\" href=\"/categories\">Momen</a><a class=\"ds-nav-link\" href=\"/how-it-works\">Cara Kerja</a><a class=\"ds-nav-link\" href=\"/choose-your-design\">Desain</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 0.35rem; background: var(--color-ink); padding: 0.5rem; } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0.75rem 0.9rem; border: 1px solid transparent; color: var(--color-paper-bright); font-family: var(--font-mono); font-size: 0.94rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; } .ds-nav-link:hover { border-color: var(--color-paper-bright); background: var(--color-paper-bright); color: var(--color-ink); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-postal); outline-offset: 2px; }"
+    },
+    {
+      "name": "Dispatch Slip",
+      "kind": "card",
+      "refersTo": "card-container",
+      "description": "The working form slip that carries the first viewport.",
+      "html": "<section class=\"ds-slip\"><div class=\"ds-slip-head\"><span>Formulir kartu · No. 001</span><span>DEARLY POST</span></div><p class=\"ds-slip-note\">Contoh formulir. Nama belum disimpan; isi kartu dilakukan di editor.</p></section>",
+      "css": ".ds-slip { width: min(100%, 470px); padding: 1.5rem; border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-paper-bright); background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(16,35,59,0.04) 31px 32px); box-shadow: 0 24px 44px -26px rgba(8,23,42,0.78), 0 10px 20px -16px rgba(196,59,41,0.55); } .ds-slip-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--color-ink); color: var(--color-ink); font-family: var(--font-mono); font-size: 0.94rem; letter-spacing: 0.1em; text-transform: uppercase; } .ds-slip-head span:last-child { color: var(--color-dispatch-deep); } .ds-slip-note { margin: 1rem 0 0; color: var(--color-ink-soft); font-family: var(--font-mono); font-size: 0.94rem; line-height: 1.4; }"
+    },
+    {
+      "name": "Catalog Row",
+      "kind": "card",
+      "refersTo": "card-container",
+      "description": "A postal-list template row: specimen stage plus text and actions.",
+      "html": "<article class=\"ds-row\"><div class=\"ds-row-stage\"><span class=\"ds-row-kicker\">Ulang Tahun</span><strong>Ulang Tahun Klasik</strong></div><div class=\"ds-row-body\"><h3>Ulang Tahun Klasik</h3><p>Desain kartu untuk momen ulang tahun.</p><button class=\"ds-row-action\" type=\"button\">Pratinjau</button></div></article>",
+      "css": ".ds-row { display: grid; grid-template-columns: 210px minmax(0,1fr); align-items: center; gap: 1.5rem; padding: 1rem; border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-paper-bright); } .ds-row:hover { border-color: var(--color-dispatch); box-shadow: 0 14px 28px -18px rgba(8,23,42,0.74); } .ds-row-stage { display: grid; place-content: center; gap: 0.5rem; height: 230px; border: 0; background: var(--color-paper-deep); text-align: center; } .ds-row-kicker { color: var(--color-dispatch-deep); font-family: var(--font-mono); font-size: 0.94rem; letter-spacing: 0.1em; text-transform: uppercase; } .ds-row-stage strong { color: var(--color-ink); font-family: var(--font-display); font-size: 1.05rem; letter-spacing: -0.04em; } .ds-row-body h3 { margin: 0 0 0.35rem; color: var(--color-ink); font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.025em; } .ds-row-body p { margin: 0; color: var(--color-ink-soft); font-size: 0.9rem; } .ds-row-action { min-height: 44px; margin-top: 0.85rem; padding: 0.6rem 0.85rem; border: 1px solid var(--color-ink); border-radius: 0; background: var(--color-dispatch); color: var(--color-paper-pearl); font-family: var(--font-mono); font-size: 0.94rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; } .ds-row-action:focus-visible { outline: 2px solid var(--color-postal); outline-offset: 2px; }"
+    },
+    {
+      "name": "Active Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-active",
+      "description": "Selected category filter, stamped red.",
+      "html": "<button class=\"ds-filter ds-filter--active\" type=\"button\" aria-pressed=\"true\">Pernikahan</button>",
+      "css": ".ds-filter { min-height: 42px; padding: 0.55rem 0.85rem; border: 1px solid var(--color-line); border-radius: 0; background: var(--color-paper-bright); color: var(--color-ink); font-family: var(--font-mono); font-size: 0.94rem; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; } .ds-filter:hover { border-color: var(--color-ink); } .ds-filter--active { border-color: var(--color-ink); background: var(--color-dispatch); color: var(--color-paper-pearl); } .ds-filter:focus-visible { outline: 2px solid var(--color-postal); outline-offset: 2px; }"
+    },
+    {
+      "name": "Moment Rack Ticket",
+      "kind": "card",
+      "refersTo": "rack-ticket",
+      "description": "A real category ticket in the home rack; serial, name, count, and arrow.",
+      "html": "<a class=\"ds-rack-ticket\" href=\"/choose-your-design?category=birthday\"><span class=\"ds-rack-ticket__no\">01</span><span class=\"ds-rack-ticket__name\">Ulang Tahun</span><span class=\"ds-rack-ticket__count\">02 desain</span></a>",
+      "css": ".ds-rack-ticket { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 0.6rem; min-height: 72px; padding: 0.85rem 1rem; border: 0; border-radius: 0; background: var(--color-paper-bright); color: var(--color-ink); text-decoration: none; transition: background-color 150ms cubic-bezier(0.2,0.8,0.2,1); } .ds-rack-ticket:hover { background: var(--color-paper-deep); } .ds-rack-ticket:focus-visible { outline: 2px solid var(--color-postal); outline-offset: -4px; } .ds-rack-ticket__no, .ds-rack-ticket__count { color: var(--color-dispatch-deep); font-family: var(--font-mono); font-size: 0.94rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-rack-ticket__count { color: var(--color-ink-soft); } .ds-rack-ticket__name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: -0.025em; }"
+    },
+    {
+      "name": "Specimen Stamp",
+      "kind": "custom",
+      "refersTo": "specimen-stamp",
+      "description": "Circular cancellation mark used on authored sample cards.",
+      "html": "<div class=\"ds-stamp\" aria-hidden=\"true\">DEARLY<br>POST</div>",
+      "css": ".ds-stamp { display: grid; place-items: center; width: 58px; height: 58px; border: 2px solid var(--color-dispatch); border-radius: 50%; color: var(--color-dispatch); font-family: var(--font-mono); font-size: 0.94rem; letter-spacing: 0.06em; line-height: 1.1; text-align: center; text-transform: uppercase; transform: rotate(-14deg); }"
+    },
+    {
+      "name": "Envelope Action",
+      "kind": "button",
+      "refersTo": "envelope-action",
+      "description": "Recipient-side open action that starts the envelope reveal.",
+      "html": "<button class=\"ds-envelope-action\" type=\"button\">Buka Kartu</button>",
+      "css": ".ds-envelope-action { min-height: 50px; padding: 0.85rem 1.35rem; border: 1px solid var(--color-paper-bright); border-radius: var(--radius-sm); background: var(--color-ink); color: var(--color-paper-pearl); font-family: var(--font-mono); font-size: 0.94rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2,0.8,0.2,1); } .ds-envelope-action:hover { background: var(--color-ink-deep); } .ds-envelope-action:focus-visible { outline: 2px solid var(--color-dispatch); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Airmail Dispatch Desk",
+    "overview": "DEARLY is a small dispatch counter, not a boutique stationery shelf. The page reads like a working postal desk: kraft paper under a registration grid, ink-navy counters, airmail edge stripes, carbon-copy slips, serial labels, and red rubber-stamp actions. The visual system makes the act of addressing and sending a card visible before any decoration does.\n\nIt is deliberately useful and tactile. Display type is compressed and immediate, body copy stays plain and warm, and mono labels behave like form metadata rather than atmosphere. The retired cream-and-gold framed stationery world is the confirmed anti-reference; nothing here asks to be mistaken for a luxury paper ad. On the recipient side, the interface recedes so the card and its envelope reveal remain the moment.",
+    "keyCharacteristics": [
+      "Kraft-paper field with a fine registration grid and a 6px airmail frame.",
+      "Navy counter strips and bright paper slips with square corners and ink rules.",
+      "Red used as a stamp: primary action, active filter, cancellation mark.",
+      "Postal blue reserved for registration lines, secondary structure, and focus.",
+      "Mono labels for serials, form heads, and metadata; humanist sans for prose.",
+      "The home first viewport resolves into an eight-ticket moment rack, not a card grid.",
+      "Two deliberate experiences: sender's dispatch desk, recipient's envelope reveal."
+    ],
+    "rules": [
+      { "name": "The One Stamp Rule", "body": "Dispatch red marks an action or active state. It never becomes a background wash or a decorative accent.", "section": "colors" },
+      { "name": "The Serial Label Rule", "body": "Mono is for labels, measurements, and identifiers; sentences stay in Public Sans.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Rules and paper tone carry structure; shadows only report lift, focus, or modal depth.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the kraft ground #f1e6d2 with its fine 32px registration grid and the 6px airmail top frame.",
+      "Do reserve dispatch red for the action, the active state, and the postmark.",
+      "Do use DM Mono only for serials, form heads, navigation, filters, and metadata.",
+      "Do keep the eight-ticket moment rack under the hero; it is the product list, not decoration.",
+      "Do keep every control at least 44px tall and every visible type size at or above 0.76rem.",
+      "Do use soft, offset, blurred shadows for lift and modal depth.",
+      "Do treat all card content and specimen names as authored demonstration material."
+    ],
+    "donts": [
+      "Don't return to the retired cream-and-gold framed stationery world or an interchangeable equal-card catalog grid.",
+      "Don't invent accounts, backend storage, testimonials, pricing, or deployment claims in the interface.",
+      "Don't use rounded pill controls, glass panels, gradient text, or emoji as icons.",
+      "Don't let the editor's optional card fonts replace Bricolage Grotesque, Public Sans, and DM Mono as interface voices."
+    ]
+  }
+}

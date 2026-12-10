@@ -1,0 +1,749 @@
+/* =========================================================
+   components.css — kategori editorial, ritual, koleksi premium
+   Semua mockup dibuat dari CSS + SVG, bukan foto pengguna.
+   ========================================================= */
+
+/* Variasi kertas: seluruhnya berasal dari palet DEARLY yang disetujui. */
+.tone-blush { --tone: var(--color-rose); --tone-soft: var(--color-ivory); --tone-deep: var(--color-rose-deep); }
+.tone-rose  { --tone: var(--color-rose); --tone-soft: var(--color-champagne); --tone-deep: var(--color-rose-deep); }
+.tone-sage  { --tone: var(--color-champagne); --tone-soft: var(--color-ivory); --tone-deep: var(--color-gold-ink); }
+.tone-sand  { --tone: var(--color-rose); --tone-soft: var(--color-champagne); --tone-deep: var(--color-gold-ink); }
+.tone-lilac { --tone: var(--color-ivory); --tone-soft: var(--color-rose); --tone-deep: var(--color-mocha); }
+.tone-peach { --tone: var(--color-champagne); --tone-soft: var(--color-pearl); --tone-deep: var(--color-rose-deep); }
+.tone-mint  { --tone: var(--color-rose); --tone-soft: var(--color-pearl); --tone-deep: var(--color-gold-ink); }
+.tone-sky   { --tone: var(--color-champagne); --tone-soft: var(--color-pearl); --tone-deep: var(--color-gold-deep); }
+.tone-stone { --tone: var(--color-rose); --tone-soft: var(--color-ivory); --tone-deep: var(--color-mocha); }
+
+/* =========================================================
+   1. Kategori — daftar vertikal tanpa gambar
+   ========================================================= */
+.category-list {
+  display: grid;
+  gap: 14px;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.showcase-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 2rem;
+  min-width: 0;
+  padding: 1.05rem 1.35rem;
+  border: 1px solid rgba(185, 167, 141, 0.42);
+  border-color: var(--color-ink);
+  border-radius: 6px;
+  background-color: rgba(251, 248, 243, 0.86);
+  background-image: var(--paper-texture);
+  box-shadow: 0 10px 24px -22px rgba(16, 35, 59, 0.5);
+  animation: card-rise 760ms both;
+  animation-delay: var(--card-delay, 0ms);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.showcase-card:nth-child(even) {
+  background-color: rgba(255, 254, 252, 0.88);
+  border-left-color: var(--color-rose-deep);
+}
+
+.showcase-card:hover {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-2px);
+}
+
+.showcase-card__body {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.showcase-card__body h2 {
+  color: var(--color-mocha);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.2vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.showcase-card__body p {
+  max-width: 62ch;
+  color: var(--color-muted-brown);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  margin-top: auto;
+  padding: 0 0 0.35rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--color-mocha);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Tombol kategori: pill rendah dengan kilau dan bayangan lembut. */
+.showcase-card .card-link {
+  justify-self: end;
+  gap: 0.4rem;
+  padding: 0.52rem 0.8rem;
+  border: 1px solid rgba(185, 167, 141, 0.55);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 254, 252, 0.96), rgba(251, 248, 243, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 9px -7px rgba(16, 35, 59, 0.5);
+  color: var(--color-mocha);
+  font-size: 0.94rem;
+  letter-spacing: 0.14em;
+  transition: border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.card-link:hover {
+  border-bottom-color: var(--color-gold);
+  color: var(--color-accent-text);
+}
+
+.showcase-card .card-link:hover {
+  border-color: var(--color-gold);
+  color: var(--color-espresso);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 7px 12px -8px rgba(16, 35, 59, 0.55);
+  transform: translateY(-1px);
+}
+
+.card-link .lucide {
+  transition: transform var(--transition);
+}
+
+.card-link:hover .lucide {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================================
+   2. The Ritual — luxury 3D storytelling experience
+   Satu canvas WebGL di belakang tiga visual; fallback tetap CSS.
+   ========================================================= */
+.story-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.story-intro-rule {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(220px, 52vw);
+  height: 1px;
+  margin: clamp(2.5rem, 4vw, 4rem) auto clamp(4rem, 7vw, 6.5rem);
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  pointer-events: none;
+}
+
+.story-intro-rule::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  background: var(--color-ivory);
+  transform: translateX(-50%);
+}
+
+.story-steps {
+  display: grid;
+  gap: clamp(5rem, 9vw, 9rem);
+}
+
+.story-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  min-height: clamp(340px, 42vw, 470px);
+}
+
+.story-step--left .story-step__copy { grid-column: 1; grid-row: 1; }
+.story-step--left .story-step__visual { grid-column: 2; grid-row: 1; }
+.story-step--right .story-step__copy { grid-column: 2; grid-row: 1; justify-self: end; }
+.story-step--right .story-step__visual { grid-column: 1; grid-row: 1; }
+
+.story-step__copy {
+  position: relative;
+  z-index: 2;
+  max-width: 460px;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  border: 1px solid rgba(216, 199, 181, 0.78);
+  border-radius: 6px;
+  background: rgba(255, 254, 252, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(251, 248, 243, 0.9), var(--shadow-soft);
+  text-align: center;
+}
+
+.story-step__copy::before,
+.story-step__copy::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(185, 167, 141, 0.6);
+  pointer-events: none;
+}
+
+.story-step__copy::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 18px;
+}
+
+.story-step__copy::after {
+  right: -1px;
+  bottom: -1px;
+  border-top: 0;
+  border-left: 0;
+  border-bottom-right-radius: 18px;
+}
+
+.story-step__kicker {
+  display: inline-block;
+  color: var(--color-accent-text);
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.story-step h2 {
+  margin: 0.95rem 0 1rem;
+  color: var(--color-espresso);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.story-step p {
+  max-width: 360px;
+  margin: 0 auto;
+  color: var(--color-ink-soft);
+  font-size: 0.94rem;
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.story-step__rule {
+  display: block;
+  width: min(100%, 240px);
+  height: 1px;
+  margin: 1.7rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.story-step__visual {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  min-height: clamp(320px, 40vw, 440px);
+}
+
+.story-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border: 1px solid rgba(185, 167, 141, 0.38);
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 44%, rgba(255, 254, 252, 0.82), rgba(229, 213, 184, 0.34) 62%, rgba(245, 239, 231, 0) 78%);
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.story-visual::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -2;
+  border: 1px solid rgba(216, 199, 181, 0.62);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.story-visual::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 38px;
+  height: 38px;
+  border-top: 1px solid rgba(185, 167, 141, 0.7);
+  border-right: 1px solid rgba(185, 167, 141, 0.7);
+  border-top-right-radius: 18px;
+  pointer-events: none;
+}
+
+.story-step:hover .story-visual {
+  border-color: var(--color-gold);
+}
+
+.story-step:hover .story-step h2 {
+  color: var(--color-gold-ink);
+}
+
+.story-visual__fallback {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transition: opacity var(--transition);
+}
+
+.section--steps.is-3d-ready .story-visual__fallback {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.story-visual__fallback > * {
+  position: absolute;
+}
+
+/* Fallback: amplop, kartu berlapis, seal, pita, pena, mutiara. */
+.sf-envelope {
+  left: 11%;
+  bottom: 13%;
+  width: min(76%, 340px);
+  aspect-ratio: 1.55;
+  border: 1px solid #b9a78d;
+  background-color: var(--color-pearl);
+  background-image: var(--paper-texture);
+  box-shadow: var(--shadow-paper);
+  transform: rotate(-2deg);
+}
+
+.sf-envelope--send {
+  left: 9%;
+  bottom: 10%;
+  transform: rotate(2deg);
+}
+
+.sf-envelope i {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 66%;
+  background: linear-gradient(180deg, var(--color-rose), var(--color-pearl));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-bottom: 1px solid rgba(185, 167, 141, 0.44);
+}
+
+.sf-envelope b {
+  position: absolute;
+  inset: 24% 0 0;
+  background-color: var(--color-pearl);
+  clip-path: polygon(0 0, 50% 64%, 100% 0, 100% 100%, 0 100%);
+  border-top: 1px solid rgba(185, 167, 141, 0.38);
+}
+
+.sf-card {
+  display: grid;
+  place-content: center;
+  gap: 0.35rem;
+  width: min(48%, 210px);
+  height: min(36%, 140px);
+  padding: 1rem;
+  border: 1px solid var(--color-gold);
+  background-color: var(--color-pearl);
+  background-image: var(--paper-texture);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.sf-card em {
+  color: var(--color-mocha);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sf-card small {
+  color: var(--color-muted-brown);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sf-card--a { top: 12%; left: 18%; transform: rotate(-8deg); }
+.sf-card--b { top: 5%; right: 15%; transform: rotate(6deg); }
+.sf-card--c { top: 27%; left: 36%; z-index: 2; transform: rotate(-1deg); }
+
+.sf-seal {
+  right: 12%;
+  bottom: 18%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(138, 118, 93, 0.5);
+  border-radius: 50%;
+  background: var(--foil);
+  color: var(--color-espresso);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 9px 15px -9px rgba(16, 35, 59, 0.8);
+}
+
+.sf-sprig {
+  right: 3%;
+  bottom: 2%;
+  width: 74px;
+  height: 124px;
+  color: var(--color-gold);
+  opacity: 0.65;
+  transform: rotate(-12deg);
+}
+
+/* Step 02 — kartu personal, foto, pita, dan fountain pen. */
+.sf-card--personal {
+  top: 18%;
+  right: 15%;
+  left: auto;
+  width: min(56%, 250px);
+  height: min(42%, 165px);
+  z-index: 3;
+  transform: rotate(3deg);
+}
+
+.sf-card--personal em {
+  color: var(--color-accent-text);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.sf-paper--back {
+  top: 12%;
+  left: 8%;
+  width: min(64%, 280px);
+  height: min(44%, 180px);
+  border: 1px solid #b9a78d;
+  background-color: var(--color-ivory);
+  background-image: var(--paper-texture);
+  box-shadow: 0 22px 40px -34px rgba(16, 35, 59, 0.65);
+  transform: rotate(-7deg);
+}
+
+.sf-photo {
+  top: 45%;
+  left: 12%;
+  z-index: 4;
+  width: 82px;
+  height: 62px;
+  border: 4px solid var(--color-gold);
+  background: linear-gradient(145deg, var(--color-champagne), var(--color-rose));
+  box-shadow: 0 12px 20px -14px rgba(16, 35, 59, 0.8);
+  transform: rotate(-8deg);
+}
+
+.sf-photo i {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(138, 118, 93, 0.32);
+  border-radius: 50% 50% 0 0;
+  background: radial-gradient(circle at 70% 28%, rgba(255, 254, 252, 0.86), transparent 42%);
+}
+
+.sf-ribbon {
+  left: 6%;
+  right: 6%;
+  bottom: 20%;
+  z-index: 2;
+  height: 12px;
+  background: linear-gradient(180deg, var(--color-ivory), var(--color-rose) 46%, var(--color-rose-deep) 72%, var(--color-ivory));
+  box-shadow: 0 9px 16px -11px rgba(16, 35, 59, 0.8);
+  transform: rotate(-5deg);
+}
+
+.sf-pen {
+  right: 8%;
+  bottom: 12%;
+  z-index: 4;
+  width: 12px;
+  height: 150px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-gold-deep), var(--color-champagne) 44%, var(--color-gold));
+  box-shadow: 0 12px 18px -12px rgba(16, 35, 59, 0.85);
+  transform: rotate(48deg);
+  transform-origin: bottom center;
+}
+
+.sf-pen i {
+  position: absolute;
+  top: -15px;
+  left: -1px;
+  width: 14px;
+  height: 23px;
+  background: linear-gradient(180deg, var(--color-champagne), var(--color-gold-deep));
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+.sf-pen::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -2px;
+  width: 16px;
+  height: 4px;
+  border: 1px solid rgba(138, 118, 93, 0.55);
+  border-radius: 2px;
+}
+
+/* Step 03 — kartu keluar dari amplop + mutiara & cahaya. */
+.sf-card--send {
+  top: 16%;
+  left: 24%;
+  width: min(52%, 230px);
+  height: min(38%, 150px);
+  z-index: 2;
+  transform: rotate(-2deg);
+}
+
+.sf-ribbon--float {
+  bottom: 24%;
+  transform: rotate(4deg);
+}
+
+.sf-pearl,
+.sf-spark {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #FFFEFC, var(--color-pearl) 52%, var(--color-rose) 100%);
+  box-shadow: 0 5px 10px -5px rgba(16, 35, 59, 0.7);
+}
+
+.sf-spark {
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+  box-shadow: 0 0 12px 3px rgba(185, 167, 141, 0.48);
+}
+
+.sf-pearl--a { top: 13%; left: 14%; }
+.sf-pearl--b { top: 20%; right: 12%; width: 8px; height: 8px; }
+.sf-pearl--c { bottom: 30%; left: 6%; width: 9px; height: 9px; }
+.sf-spark--a { top: 9%; right: 24%; }
+.sf-spark--b { bottom: 22%; right: 5%; }
+
+.sf-butterfly {
+  z-index: 6;
+  width: 72px;
+  height: 60px;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(16, 35, 59, 0.18));
+}
+
+.sf-butterfly--choose {
+  top: 4%;
+  right: 8%;
+  transform: rotate(-12deg);
+}
+
+.sf-butterfly--personal {
+  bottom: 5%;
+  left: 7%;
+  width: 62px;
+  height: 52px;
+  transform: rotate(9deg);
+}
+
+.sf-butterfly--send {
+  top: 4%;
+  right: 9%;
+  width: 80px;
+  height: 66px;
+  transform: rotate(-8deg);
+}
+
+@keyframes sf-butterfly-hover {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(-10deg) translateY(-5px); }
+}
+
+@keyframes sf-butterfly-depart {
+  0%, 100% { transform: rotate(-8deg) translate(0, 0); }
+  50% { transform: rotate(-6deg) translate(5px, -7px); }
+}
+
+@keyframes story-visual-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes ribbon-sway {
+  0%, 100% { transform: rotate(4deg) translateY(0); }
+  50% { transform: rotate(2deg) translateY(-4px); }
+}
+
+@keyframes spark-glow {
+  0%, 100% { opacity: 0.45; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-step {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .story-step.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-step:nth-child(2) { transition-delay: 80ms; }
+  .story-step:nth-child(3) { transition-delay: 160ms; }
+
+  .story-visual__fallback { animation: story-visual-float 7s ease-in-out infinite; }
+  .sf-ribbon--float { animation: ribbon-sway 6s ease-in-out infinite; }
+  .sf-spark { animation: spark-glow 4s ease-in-out infinite; }
+  .sf-butterfly--choose,
+  .sf-butterfly--personal { animation: sf-butterfly-hover 6.8s ease-in-out infinite; }
+  .sf-butterfly--send { animation: sf-butterfly-depart 7.4s ease-in-out infinite; }
+}
+
+/* =========================================================
+   3. Featured Collection — daftar nama kategori, vertikal
+   ========================================================= */
+.featured-list {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.featured-item {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid rgba(185, 167, 141, 0.42);
+  border-color: var(--color-ink);
+  border-radius: 6px;
+  background-color: rgba(251, 248, 243, 0.88);
+  background-image: var(--paper-texture);
+  color: var(--color-mocha);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.featured-item:nth-child(even) {
+  background-color: rgba(255, 254, 252, 0.9);
+  border-left-color: var(--color-rose-deep);
+}
+
+.featured-item:hover {
+  border-color: var(--color-gold);
+  background-color: var(--color-pearl);
+  transform: translateX(2px);
+}
+
+.featured-item:focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 2px;
+}
+
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   Responsif
+   ========================================================= */
+@media (max-width: 1100px) {
+  .category-list { gap: 12px; }
+}
+
+@media (max-width: 980px) {
+  .story-step {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+    min-height: 0;
+  }
+
+  .story-step__copy,
+  .story-step__visual {
+    width: 100%;
+    max-width: none;
+    justify-self: auto;
+  }
+
+  .story-step__copy { order: 1; }
+  .story-step__visual { order: 2; min-height: clamp(320px, 70vw, 420px); }
+  .story-step h2,
+  .story-step p { max-width: none; }
+}
+
+@media (max-width: 760px) {
+  .featured-list { gap: 8px; }
+}
+
+@media (max-width: 620px) {
+  .category-list { gap: 11px; }
+  .showcase-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 1.1rem;
+  }
+  .showcase-card .card-link { justify-self: start; }
+
+  .story-step__copy { padding: 1.5rem 1.2rem; border-radius: 6px; }
+  .story-step h2 { font-size: 1.2rem; letter-spacing: 0.03em; }
+  .story-step p { font-size: 0.94rem; }
+  .story-step__visual { min-height: 300px; border-radius: 6px; }
+  .story-step__rule { margin-top: 1.8rem; }
+
+  .sf-envelope { left: 8%; width: 80%; }
+  .sf-card { width: min(56%, 190px); height: 120px; }
+  .sf-pen { height: 120px; }
+  .sf-photo { width: 66px; height: 50px; }
+}

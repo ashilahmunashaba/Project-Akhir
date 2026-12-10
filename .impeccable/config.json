@@ -1,0 +1,72 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-radius",
+        "value": "44px",
+        "files": [
+          "src/styles/designs.css"
+        ],
+        "createdAt": "2026-11-30T14:51:06.266Z",
+        "reason": "Agent: card specimen arch motif, not interface geometry; DESIGN.md documents card artifacts separately"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "12px",
+        "files": [
+          "src/styles/designs.css"
+        ],
+        "createdAt": "2026-11-30T14:51:06.407Z",
+        "reason": "Agent: card specimen cheers motif curvature, not interface geometry"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "8px",
+        "files": [
+          "src/styles/designs.css"
+        ],
+        "createdAt": "2026-11-30T14:51:06.533Z",
+        "reason": "Agent: card specimen keepsake motif curvature, not interface geometry"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "bodoni moda",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T14:51:06.686Z",
+        "reason": "Agent: editor exposes this as a card-content font choice documented in DESIGN.md Typography; interface voices unchanged"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cormorant garamond",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T14:51:06.835Z",
+        "reason": "Agent: editor exposes this as a card-content font choice documented in DESIGN.md Typography; interface voices unchanged"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "manrope",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T14:51:06.967Z",
+        "reason": "Agent: editor exposes this as a card-content font choice documented in DESIGN.md Typography; interface voices unchanged"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "playfair display",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T14:51:07.111Z",
+        "reason": "Agent: editor exposes this as a card-content font choice documented in DESIGN.md Typography; interface voices unchanged"
+      }
+    ]
+  }
+}
