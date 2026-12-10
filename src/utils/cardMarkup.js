@@ -2,7 +2,7 @@ import { escapeHtml } from "./dom.js";
 import { findCategory } from "../data/categories.js";
 import { botanicalSprig } from "../components/ornaments.js";
 import { fontStack } from "./cardData.js";
-import { sanitizeSpotifyUrl } from "../spotify.js";
+import { sanitizeSpotifyUrl } from "./spotify.js";
 
 const FLORAL_MOTIFS = ["floral", "bloom", "rose", "sprig", "keepsake", "ribbon"];
 

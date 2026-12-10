@@ -8,7 +8,7 @@
  */
 
 import { findDesignTemplate } from "../data/designTemplates.js";
-import { sanitizeSpotifyUrl } from "../spotify.js";
+import { sanitizeSpotifyUrl } from "./spotify.js";
 
 export const DRAFT_PREFIX = "dearly:customize-draft:";
 export const CARD_PREFIX = "dearly:card:";

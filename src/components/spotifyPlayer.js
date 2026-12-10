@@ -3,7 +3,7 @@ import {
   getSpotifyEmbedUrl,
   sanitizeSpotifyUrl,
   spotifyTypeLabel,
-} from "../spotify.js";
+} from "../utils/spotify.js";
 
 /**
  * Pemutar Spotify ringkas. Dipakai di panel editor, halaman preview, dan

@@ -49,15 +49,15 @@ import {
   X,
 } from "lucide";
 
-import { renderHome } from "./pages/home.js";
-import { renderCategoriesPage } from "./pages/categoriesPage.js";
-import { renderHowItWorksPage } from "./pages/howItWorksPage.js";
-import { renderDesignsPage } from "./pages/designs.js";
-import { renderCustomizePage } from "./pages/customize.js";
-import { renderPreviewSharePage } from "./pages/previewShare.js";
-import { renderCardPage } from "./pages/cardPage.js";
-import { initDesignsPage } from "./pages/designsController.js";
-import { initCustomizePage } from "./pages/customizeController.js";
+import { renderHome } from "./features/home/home.js";
+import { renderCategoriesPage } from "./features/categories/categories.js";
+import { renderHowItWorksPage } from "./features/how-it-works/howItWorks.js";
+import { renderDesignsPage } from "./features/designs/designs.js";
+import { renderCustomizePage } from "./features/customize/customize.js";
+import { renderPreviewSharePage } from "./features/share/previewShare.js";
+import { renderCardPage } from "./features/card/cardPage.js";
+import { initDesignsPage } from "./features/designs/designsController.js";
+import { initCustomizePage } from "./features/customize/customizeController.js";
 import { findDesignTemplate } from "./data/designTemplates.js";
 import { qs, qsa } from "./utils/dom.js";
 
@@ -195,7 +195,7 @@ if (isCustomize) {
 }
 
 if (isPreviewShare || isCard) {
-  import("./pages/cardExperience.js")
+  import("./features/card/cardExperience.js")
     .then(({ initPreviewSharePage, initRecipientPage }) => {
       if (isPreviewShare) initPreviewSharePage(selectedTemplate());
       if (isCard) initRecipientPage();

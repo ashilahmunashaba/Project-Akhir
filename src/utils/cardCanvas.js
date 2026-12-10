@@ -8,7 +8,7 @@
 
 import { findCategory } from "../data/categories.js";
 import { fontStack } from "./cardData.js";
-import { sanitizeSpotifyUrl } from "../spotify.js";
+import { sanitizeSpotifyUrl } from "./spotify.js";
 
 const BASE_W = 420;
 const BASE_H = 588;
