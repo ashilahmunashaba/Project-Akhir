@@ -42,7 +42,7 @@
 - Consumes: tidak ada.
 - Produces: `src/utils/spotify.js` dengan export yang sama (`SPOTIFY_SEARCH_URL`, `sanitizeSpotifyUrl`, helper lain) — tidak ada nama export yang berubah.
 
-- [ ] **Step 1: Buat branch**
+- [x] **Step 1: Buat branch**
 
 ```bash
 git switch -c refactor/feature-folders
@@ -50,19 +50,19 @@ git switch -c refactor/feature-folders
 
 Expected: `Switched to a new branch 'refactor/feature-folders'`.
 
-- [ ] **Step 2: Pindahkan file**
+- [x] **Step 2: Pindahkan file**
 
 ```bash
 git mv src/spotify.js src/utils/spotify.js
 ```
 
-- [ ] **Step 3: Perbarui path import**
+- [x] **Step 3: Perbarui path import**
 
 Di `src/components/spotifyPlayer.js`: `"../spotify.js"` → `"../utils/spotify.js"`.
 Di `src/utils/cardCanvas.js`, `src/utils/cardData.js`, `src/utils/cardMarkup.js`: `"../spotify.js"` → `"./spotify.js"`.
 Di `src/pages/cardExperience.js`, `src/pages/customizeController.js`: `"../spotify.js"` → `"../utils/spotify.js"` (akan menjadi `"../../utils/spotify.js"` di Task 4).
 
-- [ ] **Step 4: Verifikasi tidak ada path lama dan build lulus**
+- [x] **Step 4: Verifikasi tidak ada path lama dan build lulus**
 
 ```bash
 git grep -n '\.\./spotify.js'
@@ -71,7 +71,7 @@ npm run build
 
 Expected: `git grep` tidak menemukan apa pun; build mencetak `✓ built in`.
 
-- [ ] **Step 5: Cek route yang memakai Spotify**
+- [x] **Step 5: Cek route yang memakai Spotify**
 
 ```bash
 npm run dev
@@ -90,7 +90,7 @@ Buka `/customize?template=wedding-romance` dan `/preview-share?template=wedding-
 - Consumes: hasil Task 1 (tidak penting, task ini independen).
 - Produces: tidak ada.
 
-- [ ] **Step 1: Pastikan keempat modul benar-benar tanpa import**
+- [x] **Step 1: Pastikan keempat modul benar-benar tanpa import**
 
 ```bash
 git grep -n 'data/templates.js\|featuredCategory\|sectionHeading\|templateCard'
@@ -98,13 +98,13 @@ git grep -n 'data/templates.js\|featuredCategory\|sectionHeading\|templateCard'
 
 Expected: hanya baris deklarasi file itu sendiri (atau tidak ada hasil).
 
-- [ ] **Step 2: Hapus**
+- [x] **Step 2: Hapus**
 
 ```bash
 git rm src/data/templates.js src/components/featuredCategory.js src/components/sectionHeading.js src/components/templateCard.js
 ```
 
-- [ ] **Step 3: Build lulus**
+- [x] **Step 3: Build lulus**
 
 ```bash
 npm run build
@@ -123,7 +123,7 @@ Expected: `✓ built in`, tanpa error resolusi modul.
 - Consumes: tidak ada.
 - Produces: tidak ada.
 
-- [ ] **Step 1: Catat daftar yang akan dihapus**
+- [x] **Step 1: Catat daftar yang akan dihapus**
 
 ```bash
 git ls-files 'audit-*'
@@ -131,7 +131,7 @@ git ls-files 'audit-*'
 
 Expected: tepat 19 baris, semuanya `audit-*.json` atau `audit-*.png`. Jika ada file lain, **berhenti** dan laporkan.
 
-- [ ] **Step 2: Hapus dengan git**
+- [x] **Step 2: Hapus dengan git**
 
 ```bash
 git rm audit-*
@@ -139,7 +139,7 @@ git rm audit-*
 
 Expected: 19 baris `rm 'audit-...'`.
 
-- [ ] **Step 3: Pastikan root bersih dan tidak ada yang merujuk**
+- [x] **Step 3: Pastikan root bersih dan tidak ada yang merujuk**
 
 ```bash
 git status --short
@@ -148,7 +148,7 @@ git grep -n 'audit-'
 
 Expected: status hanya menampilkan `D audit-*`; `git grep` tanpa hasil.
 
-- [ ] **Step 4: Build tetap lulus**
+- [x] **Step 4: Build tetap lulus**
 
 ```bash
 npm run build
@@ -177,7 +177,7 @@ Expected: `✓ built in`.
 - Consumes: `src/utils/spotify.js` (Task 1), modul bersama yang tidak berubah.
 - Produces: modul publik `renderHome()`, `renderCategoriesPage()`, `renderHowItWorksPage()`, `renderDesignsPage()`, `initDesignsPage(options)`, `renderCustomizePage(template)`, `initCustomizePage(options)`, `renderPreviewSharePage(template)`, `renderCardPage()`, `initPreviewSharePage(template)`, `initRecipientPage()` — nama dan signature identik, hanya direktori berubah.
 
-- [ ] **Step 1: Buat folder dan pindahkan semua file**
+- [x] **Step 1: Buat folder dan pindahkan semua file**
 
 ```bash
 mkdir -p src/features/home src/features/categories src/features/how-it-works src/features/designs src/features/customize src/features/share src/features/card
@@ -194,11 +194,11 @@ git mv src/pages/cardExperience.js src/features/card/cardExperience.js
 rmdir src/pages
 ```
 
-- [ ] **Step 2: Kedalaman import naik satu level**
+- [x] **Step 2: Kedalaman import naik satu level**
 
 Semua import relatif `"../` di tiap file yang dipindah diganti menjadi `"../../`, contoh: `"../components/navbar.js"` → `"../../components/navbar.js"`, `"../utils/cardData.js"` → `"../../utils/cardData.js"`, `"../three/envelopeScene.js"` → `"../../three/envelopeScene.js"`. Import yang sudah `"../../` tidak berubah. `src/utils/spotify.js` dipanggil sebagai `"../../utils/spotify.js"`.
 
-- [ ] **Step 3: Perbarui impor di `src/main.js`**
+- [x] **Step 3: Perbarui impor di `src/main.js`**
 
 ```js
 import { renderHome } from "./features/home/home.js";
@@ -220,7 +220,7 @@ import("./features/card/cardExperience.js")
 
 Import `./utils/dom.js` dan `./data/designTemplates.js` di `main.js` tidak berubah.
 
-- [ ] **Step 4: Build lulus**
+- [x] **Step 4: Build lulus**
 
 ```bash
 npm run build
@@ -228,7 +228,7 @@ npm run build
 
 Expected: `✓ built in`, dan chunk `cardExperience` serta `cardPreviewScene` tetap terpisah di output.
 
-- [ ] **Step 5: Verifikasi ketujuh route di dev server**
+- [x] **Step 5: Verifikasi ketujuh route di dev server**
 
 ```bash
 npm run dev
@@ -236,7 +236,7 @@ npm run dev
 
 Buka `/`, `/categories`, `/how-it-works`, `/choose-your-design`, `/customize?template=wedding-romance`, `/preview-share?template=wedding-romance`, `/card`. Expected: semua tampil, console bersih, tidak ada 404 modul.
 
-- [ ] **Step 6: Verifikasi draft lama masih terbaca**
+- [x] **Step 6: Verifikasi draft lama masih terbaca**
 
 Di `/customize`, ubah pesan, klik **Save Draft**, reload halaman. Expected: isi draft kembali seperti semula (kunci `dearly:customize-draft:*` tidak berubah).
 
@@ -253,7 +253,7 @@ Di `/customize`, ubah pesan, klik **Save Draft**, reload halaman. Expected: isi 
 - Consumes: hasil Task 4 (path tetap sama untuk CSS).
 - Produces: tidak ada.
 
-- [ ] **Step 1: Ambil screenshot pembanding sebelum dihapus**
+- [x] **Step 1: Ambil screenshot pembanding sebelum dihapus**
 
 ```bash
 npm run dev
@@ -261,7 +261,7 @@ npm run dev
 
 Screenshot `/` (1440 px dan 390 px), `/categories`, `/how-it-works`, `/choose-your-design`, `/customize?template=wedding-romance`, `/preview-share?template=wedding-romance`, `/card` ke folder temp di luar repo.
 
-- [ ] **Step 2: Pindahkan dua aturan yang hanya ada di `landing.css`**
+- [x] **Step 2: Pindahkan dua aturan yang hanya ada di `landing.css`**
 
 Salin ke `src/styles/base.css`:
 
@@ -281,7 +281,7 @@ Salin ke `src/styles/base.css`:
 
 dan aturan `.page-section .back-link` persis seperti di `src/styles/landing.css`. Jangan mengubah nilainya.
 
-- [ ] **Step 3: Hapus file dan importnya**
+- [x] **Step 3: Hapus file dan importnya**
 
 ```bash
 git rm src/styles/landing.css
@@ -289,7 +289,7 @@ git rm src/styles/landing.css
 
 Hapus baris `import "./styles/landing.css";` dari `src/main.js`.
 
-- [ ] **Step 4: Build lulus**
+- [x] **Step 4: Build lulus**
 
 ```bash
 npm run build
@@ -297,7 +297,7 @@ npm run build
 
 Expected: `✓ built in`.
 
-- [ ] **Step 5: Bandingkan visual dengan screenshot Step 1**
+- [x] **Step 5: Bandingkan visual dengan screenshot Step 1**
 
 Buka ketujuh route pada 1440 px dan 390 px. Expected: navbar, hero, dan footer identik; satu-satunya perbedaan yang boleh ada adalah anti-aliasing. Jika ada pergeseran layout, kembalikan `landing.css` (`git checkout src/styles/landing.css src/main.js`) dan laporkan aturan mana yang masih menentukan.
 
@@ -313,14 +313,14 @@ Buka ketujuh route pada 1440 px dan 390 px. Expected: navbar, hero, dan footer i
 - Consumes: seluruh hasil Task 1–5.
 - Produces: branch bersih siap di-commit.
 
-- [ ] **Step 1: Hapus folder aset kosong**
+- [x] **Step 1: Hapus folder aset kosong**
 
 ```bash
 git rm src/assets/audio/.gitkeep src/assets/images/.gitkeep src/assets/video/.gitkeep
 rmdir src/assets/audio src/assets/images src/assets/video src/assets
 ```
 
-- [ ] **Step 2: Cari path basi**
+- [x] **Step 2: Cari path basi**
 
 ```bash
 git grep -n 'src/pages/\|pages/home.js\|pages/designs.js\|pages/customize.js\|styles/landing.css\|src/spotify.js'
@@ -328,7 +328,7 @@ git grep -n 'src/pages/\|pages/home.js\|pages/designs.js\|pages/customize.js\|st
 
 Expected: tidak ada hasil di kode. Jika hasil muncul di `README.md`/`AGENTS.md`, catat untuk Step 4.
 
-- [ ] **Step 3: Build akhir dan uji alur manual**
+- [x] **Step 3: Build akhir dan uji alur manual**
 
 ```bash
 npm run build
@@ -337,11 +337,11 @@ npm run dev
 
 Uji: filter kategori, modal preview, Customize → ubah teks → Save Draft → Continue, buka amplop, salin tautan, buka `/card#c=...`, unduh PNG. Console harus bersih sepanjang alur.
 
-- [ ] **Step 4: Perbarui dokumentasi struktur (butuh izin pengguna)**
+- [x] **Step 4: Perbarui dokumentasi struktur (butuh izin pengguna)**
 
 Minta izin sebelum mengedit `README.md` dan `AGENTS.md`. Setelah izin: ganti pohon folder di `README.md` (bagian Struktur folder) ke `src/features/...`, dan di `AGENTS.md` (blok Struktur proyek) ganti `pages/` menjadi `features/`.
 
-- [ ] **Step 5: Tunjukkan ringkasan untuk persetujuan commit**
+- [x] **Step 5: Tunjukkan ringkasan untuk persetujuan commit**
 
 ```bash
 git status --short

@@ -36,7 +36,7 @@ export function renderHome() {
               </div>
               <ul class="hero__meta">
                 <li><i data-lucide="check" class="icon-sm" aria-hidden="true"></i> 8 momen · 16 desain</li>
-                <li><i data-lucide="check" class="icon-sm" aria-hidden="true"></i> Tanpa akun, tanpa backend</li>
+                <li><i data-lucide="check" class="icon-sm" aria-hidden="true"></i> Tanpa akun</li>
                 <li>The Beauty of Little Things.</li>
               </ul>
             </div>

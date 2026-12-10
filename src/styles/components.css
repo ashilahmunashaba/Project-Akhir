@@ -1,140 +1,34 @@
 /* =========================================================
-   components.css — kategori editorial, ritual, koleksi premium
-   Semua mockup dibuat dari CSS + SVG, bukan foto pengguna.
-   ========================================================= */
-
-/* Variasi kertas: seluruhnya berasal dari palet DEARLY yang disetujui. */
-.tone-blush { --tone: var(--color-rose); --tone-soft: var(--color-ivory); --tone-deep: var(--color-rose-deep); }
-.tone-rose  { --tone: var(--color-rose); --tone-soft: var(--color-champagne); --tone-deep: var(--color-rose-deep); }
-.tone-sage  { --tone: var(--color-champagne); --tone-soft: var(--color-ivory); --tone-deep: var(--color-gold-ink); }
-.tone-sand  { --tone: var(--color-rose); --tone-soft: var(--color-champagne); --tone-deep: var(--color-gold-ink); }
-.tone-lilac { --tone: var(--color-ivory); --tone-soft: var(--color-rose); --tone-deep: var(--color-mocha); }
-.tone-peach { --tone: var(--color-champagne); --tone-soft: var(--color-pearl); --tone-deep: var(--color-rose-deep); }
-.tone-mint  { --tone: var(--color-rose); --tone-soft: var(--color-pearl); --tone-deep: var(--color-gold-ink); }
-.tone-sky   { --tone: var(--color-champagne); --tone-soft: var(--color-pearl); --tone-deep: var(--color-gold-deep); }
-.tone-stone { --tone: var(--color-rose); --tone-soft: var(--color-ivory); --tone-deep: var(--color-mocha); }
-
-/* =========================================================
    1. Kategori — daftar vertikal tanpa gambar
    ========================================================= */
-.category-list {
-  display: grid;
-  gap: 14px;
-  max-width: 880px;
-  margin-inline: auto;
-}
-
 .showcase-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.4rem 2rem;
-  min-width: 0;
-  padding: 1.05rem 1.35rem;
-  border: 1px solid rgba(185, 167, 141, 0.42);
-  border-color: var(--color-ink);
-  border-radius: 6px;
-  background-color: rgba(251, 248, 243, 0.86);
-  background-image: var(--paper-texture);
-  box-shadow: 0 10px 24px -22px rgba(16, 35, 59, 0.5);
-  animation: card-rise 760ms both;
-  animation-delay: var(--card-delay, 0ms);
-  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
-}
-
-.showcase-card:nth-child(even) {
-  background-color: rgba(255, 254, 252, 0.88);
-  border-left-color: var(--color-rose-deep);
+  background: var(--category-tone, #f1e6d2);
+  border: 1px solid #b9a78d;
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .showcase-card:hover {
-  border-color: var(--color-gold);
-  box-shadow: var(--shadow-soft);
-  transform: translateY(-2px);
+  border-color: #c43b29;
+  box-shadow: 0 2px 8px rgba(196, 59, 41, 0.15);
 }
 
-.showcase-card__body {
-  display: grid;
-  gap: 0.15rem;
-  min-width: 0;
+.showcase-card:focus {
+  outline: 2px solid #2457a6;
 }
 
-.showcase-card__body h2 {
-  color: var(--color-mocha);
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.2vw, 2.2rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-.showcase-card__body p {
-  max-width: 62ch;
-  color: var(--color-muted-brown);
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  font-weight: 500;
-  line-height: 1.6;
-}
-
-.card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  width: fit-content;
-  margin-top: auto;
-  padding: 0 0 0.35rem;
-  border: 0;
-  border-bottom: 1px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: var(--color-mocha);
-  font-family: var(--font-body);
-  font-size: 0.94rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transition: border-color var(--transition-fast), color var(--transition-fast);
-}
-
-/* Tombol kategori: pill rendah dengan kilau dan bayangan lembut. */
-.showcase-card .card-link {
-  justify-self: end;
-  gap: 0.4rem;
-  padding: 0.52rem 0.8rem;
-  border: 1px solid rgba(185, 167, 141, 0.55);
-  border-radius: 6px;
-  background: linear-gradient(180deg, rgba(255, 254, 252, 0.96), rgba(251, 248, 243, 0.92));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 9px -7px rgba(16, 35, 59, 0.5);
-  color: var(--color-mocha);
-  font-size: 0.94rem;
-  letter-spacing: 0.14em;
-  transition: border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
-}
-
-.card-link:hover {
-  border-bottom-color: var(--color-gold);
-  color: var(--color-accent-text);
-}
-
-.showcase-card .card-link:hover {
-  border-color: var(--color-gold);
-  color: var(--color-espresso);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 7px 12px -8px rgba(16, 35, 59, 0.55);
-  transform: translateY(-1px);
-}
-
-.card-link .lucide {
-  transition: transform var(--transition);
-}
-
-.card-link:hover .lucide {
-  transform: translate(3px, -3px);
-}
+/* Tone per kategori — diterapkan via CSS variable dari data categories.js */
+.showcase-card--birthday { --category-tone: var(--tone-sand); }
+.showcase-card--wedding   { --category-tone: var(--tone-rose); }
+.showcase-card--graduation { --category-tone: var(--tone-sage); }
+.showcase-card--anniversary { --category-tone: var(--tone-blush); }
+.showcase-card--thank-you { --category-tone: var(--tone-stone); }
+.showcase-card--congratulations { --category-tone: var(--tone-peach); }
+.showcase-card--love-friendship { --category-tone: var(--tone-lilac); }
+.showcase-card--other { --category-tone: var(--tone-sand); }
 
 /* =========================================================
    2. The Ritual — luxury 3D storytelling experience
-   Satu canvas WebGL di belakang tiga visual; fallback tetap CSS.
    ========================================================= */
 .story-canvas {
   position: absolute;
@@ -167,6 +61,7 @@
   border-radius: 50%;
   background: var(--color-ivory);
   transform: translateX(-50%);
+  pointer-events: none;
 }
 
 .story-steps {
@@ -183,10 +78,26 @@
   min-height: clamp(340px, 42vw, 470px);
 }
 
-.story-step--left .story-step__copy { grid-column: 1; grid-row: 1; }
-.story-step--left .story-step__visual { grid-column: 2; grid-row: 1; }
-.story-step--right .story-step__copy { grid-column: 2; grid-row: 1; justify-self: end; }
-.story-step--right .story-step__visual { grid-column: 1; grid-row: 1; }
+.story-step--left .story-step__copy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.story-step--left .story-step__visual {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.story-step--right .story-step__copy {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.story-step--right .story-step__visual {
+  grid-column: 1;
+  grid-row: 1;
+}
 
 .story-step__copy {
   position: relative;
@@ -206,7 +117,7 @@
   position: absolute;
   width: 20px;
   height: 20px;
-  border: 1px solid rgba(185, 167, 141, 0.6);
+  border: 1px solid rgba(216, 199, 181, 0.6);
   pointer-events: none;
 }
 
@@ -279,7 +190,7 @@
   width: 100%;
   height: 100%;
   min-height: inherit;
-  border: 1px solid rgba(185, 167, 141, 0.38);
+  border: 1px solid rgba(216, 199, 181, 0.38);
   border-radius: 6px;
   background: radial-gradient(circle at 50% 44%, rgba(255, 254, 252, 0.82), rgba(229, 213, 184, 0.34) 62%, rgba(245, 239, 231, 0) 78%);
   isolation: isolate;
@@ -303,13 +214,13 @@
   right: -1px;
   width: 38px;
   height: 38px;
-  border-top: 1px solid rgba(185, 167, 141, 0.7);
-  border-right: 1px solid rgba(185, 167, 141, 0.7);
+  border-top: 1px solid rgba(216, 199, 141, 0.7);
+  border-right: 1px solid rgba(216, 199, 141, 0.7);
   border-top-right-radius: 18px;
   pointer-events: none;
 }
 
-.story-step:hover .story-visual {
+.story-visual:hover .story-visual {
   border-color: var(--color-gold);
 }
 
@@ -336,7 +247,6 @@
   position: absolute;
 }
 
-/* Fallback: amplop, kartu berlapis, seal, pita, pena, mutiara. */
 .sf-envelope {
   left: 11%;
   bottom: 13%;
@@ -403,9 +313,24 @@
   text-transform: uppercase;
 }
 
-.sf-card--a { top: 12%; left: 18%; transform: rotate(-8deg); }
-.sf-card--b { top: 5%; right: 15%; transform: rotate(6deg); }
-.sf-card--c { top: 27%; left: 36%; z-index: 2; transform: rotate(-1deg); }
+.sf-card--a {
+  top: 12%;
+  left: 18%;
+  transform: rotate(-8deg);
+}
+
+.sf-card--b {
+  top: 5%;
+  right: 15%;
+  transform: rotate(6deg);
+}
+
+.sf-card--c {
+  top: 27%;
+  left: 36%;
+  z-index: 2;
+  transform: rotate(-1deg);
+}
 
 .sf-seal {
   right: 12%;
@@ -436,7 +361,6 @@
   transform: rotate(-12deg);
 }
 
-/* Step 02 — kartu personal, foto, pita, dan fountain pen. */
 .sf-card--personal {
   top: 18%;
   right: 15%;
@@ -530,7 +454,6 @@
   border-radius: 2px;
 }
 
-/* Step 03 — kartu keluar dari amplop + mutiara & cahaya. */
 .sf-card--send {
   top: 16%;
   left: 24%;
@@ -545,8 +468,7 @@
   transform: rotate(4deg);
 }
 
-.sf-pearl,
-.sf-spark {
+.sf-pearl, .sf-spark {
   width: 11px;
   height: 11px;
   border-radius: 50%;
@@ -561,11 +483,34 @@
   box-shadow: 0 0 12px 3px rgba(185, 167, 141, 0.48);
 }
 
-.sf-pearl--a { top: 13%; left: 14%; }
-.sf-pearl--b { top: 20%; right: 12%; width: 8px; height: 8px; }
-.sf-pearl--c { bottom: 30%; left: 6%; width: 9px; height: 9px; }
-.sf-spark--a { top: 9%; right: 24%; }
-.sf-spark--b { bottom: 22%; right: 5%; }
+.sf-pearl--a {
+  top: 13%;
+  left: 14%;
+}
+
+.sf-pearl--b {
+  top: 20%;
+  right: 12%;
+  width: 8px;
+  height: 8px;
+}
+
+.sf-pearl--c {
+  bottom: 30%;
+  left: 6%;
+  width: 9px;
+  height: 9px;
+}
+
+.sf-spark--a {
+  top: 9%;
+  right: 24%;
+}
+
+.sf-spark--b {
+  bottom: 22%;
+  right: 5%;
+}
 
 .sf-butterfly {
   z-index: 6;
@@ -637,68 +582,78 @@
   .story-step:nth-child(2) { transition-delay: 80ms; }
   .story-step:nth-child(3) { transition-delay: 160ms; }
 
-  .story-visual__fallback { animation: story-visual-float 7s ease-in-out infinite; }
-  .sf-ribbon--float { animation: ribbon-sway 6s ease-in-out infinite; }
-  .sf-spark { animation: spark-glow 4s ease-in-out infinite; }
+  .story-visual__fallback {
+    animation: story-visual-float 7s ease-in-out infinite;
+  }
+
+  .sf-ribbon--float {
+    animation: ribbon-sway 6s ease-in-out infinite;
+  }
+
+  .sf-spark {
+    animation: spark-glow 4s ease-in-out infinite;
+  }
+
   .sf-butterfly--choose,
-  .sf-butterfly--personal { animation: sf-butterfly-hover 6.8s ease-in-out infinite; }
-  .sf-butterfly--send { animation: sf-butterfly-depart 7.4s ease-in-out infinite; }
+  .sf-butterfly--personal {
+    animation: sf-butterfly-hover 6.8s ease-in-out infinite;
+  }
+
+  .sf-butterfly--send {
+    animation: sf-butterfly-depart 7.4s ease-in-out infinite;
+  }
 }
 
 /* =========================================================
-   3. Featured Collection — daftar nama kategori, vertikal
+   4. Navigasi — link & warna aktif
    ========================================================= */
-.featured-list {
-  display: grid;
-  gap: 10px;
-  max-width: 760px;
-  margin-inline: auto;
+.nav-links {
+  display: flex;
+  gap: 24px;
 }
 
-.featured-item {
-  display: block;
+.nav-links a {
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color var(--transition-fast) ease;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--color-dispatch);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-postal);
+  transition: width var(--transition-fast) ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
   width: 100%;
-  padding: 0.85rem 1.25rem;
-  border: 1px solid rgba(185, 167, 141, 0.42);
-  border-color: var(--color-ink);
-  border-radius: 6px;
-  background-color: rgba(251, 248, 243, 0.88);
-  background-image: var(--paper-texture);
-  color: var(--color-mocha);
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: left;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
-.featured-item:nth-child(even) {
-  background-color: rgba(255, 254, 252, 0.9);
-  border-left-color: var(--color-rose-deep);
+.nav-links a.active,
+.nav-links a[current-page] {
+  color: var(--color-dispatch-deep);
 }
 
-.featured-item:hover {
-  border-color: var(--color-gold);
-  background-color: var(--color-pearl);
-  transform: translateX(2px);
-}
-
-.featured-item:focus-visible {
-  outline: 2px solid var(--color-gold-deep);
-  outline-offset: 2px;
-}
-
-@keyframes card-rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* =========================================================
-   Responsif
-   ========================================================= */
 @media (max-width: 1100px) {
   .category-list { gap: 12px; }
+
+  .nav-links {
+    gap: 16px;
+  }
 }
 
 @media (max-width: 980px) {
@@ -718,32 +673,118 @@
   }
 
   .story-step__copy { order: 1; }
-  .story-step__visual { order: 2; min-height: clamp(320px, 70vw, 420px); }
+
+  .story-step__visual {
+    order: 2;
+    min-height: clamp(320px, 70vw, 420px);
+  }
+
   .story-step h2,
   .story-step p { max-width: none; }
-}
 
-@media (max-width: 760px) {
-  .featured-list { gap: 8px; }
-}
-
-@media (max-width: 620px) {
-  .category-list { gap: 11px; }
-  .showcase-card {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    padding: 1rem 1.1rem;
-  }
-  .showcase-card .card-link { justify-self: start; }
-
-  .story-step__copy { padding: 1.5rem 1.2rem; border-radius: 6px; }
-  .story-step h2 { font-size: 1.2rem; letter-spacing: 0.03em; }
-  .story-step p { font-size: 0.94rem; }
-  .story-step__visual { min-height: 300px; border-radius: 6px; }
   .story-step__rule { margin-top: 1.8rem; }
 
   .sf-envelope { left: 8%; width: 80%; }
+
   .sf-card { width: min(56%, 190px); height: 120px; }
+
   .sf-pen { height: 120px; }
+
   .sf-photo { width: 66px; height: 50px; }
+}
+
+/* =========================================================
+   5. Input Warna — swatch picker
+   ========================================================= */
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  background: var(--color-hex);
+  border: 2px solid var(--color-ink-soft);
+  border-radius: 6px;
+  transition: border-color var(--transition-fast);
+}
+
+.color-swatch:hover {
+  border-color: var(--color-dispatch);
+}
+
+.color-swatch.selected {
+  border-color: var(--color-gold);
+  position: relative;
+}
+
+.color-swatch.selected::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+@media (max-width: 1100px) {
+  .color-swatch { width: 24px; height: 24px; }
+}
+
+@media (max-width: 620px) {
+  .color-swatch { width: 20px; height: 20px; }
+}
+
+/* =========================================================
+   6. Design Card — variasi warna per template
+   ========================================================= */
+.design-card {
+  position: relative;
+  border-radius: 8px;
+  transition: transform var(--transition-fast);
+}
+
+.design-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Warna background berdasarkan tone template */
+.design-card.tone-sand   { --design-tone: #F5EFE7; }        /* birthday */
+.design-card.tone-rose   { --design-tone: #FDE8E8; }        /* wedding */
+.design-card.tone-sage   { --design-tone: #E8F5E8; }        /* graduation */
+.design-card.tone-blush  { --design-tone: #FFF0F5; }       /* anniversary */
+.design-card.tone-stone  { --design-tone: #F2F2F2; }       /* thank-you */
+.design-card.tone-peach  { --design-tone: #FFE8E0; }       /* congratulations */
+.design-card.tone-lilac  { --design-tone: #F0F7FF; }       /* love-friendship */
+.design-card.tone-other  { --design-tone: #F5EFE7; }       /* other */
+
+/* Header warna berdasarkan tone */
+.design-card__face {
+  border-radius: 8px 8px 0 0;
+  background: var(--design-tone, #f1e6d2);
+  border: 1px solid var(--color-line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.design-card.tone-sand   .design-card__face { border-color: #a7c957; }
+.design-card.tone-rose   .design-card__face { border-color: #e87979; }
+.design-card.tone-sage   .design-card__face { border-color: #7dc87b; }
+.design-card.tone-blush  .design-card__face { border-color: #e8c3eb; }
+.design-card.tone-stone  .design-card__face { border-color: #a5a5a5; }
+.design-card.tone-peach  .design-card__face { border-color: #ffb3b3; }
+.design-card.tone-lilac  .design-card__face { border-color: #b3d9ff; }
+.design-card.tone-other  .design-card__face { border-color: #a7c957; }
+
+/* Teks warna berdasarkan tone */
+.design-card.tone-sand   .design-card__face-title   { color: #c43b29; }
+.design-card.tone-rose   .design-card__face-title   { color: #e87979; }
+.design-card.tone-sage   .design-card__face-title   { color: #7dc87b; }
+.design-card.tone-blush  .design-card__face-title   { color: #e8c3eb; }
+.design-card.tone-stone  .design-card__face-title   { color: #a5a5a5; }
+.design-card.tone-peach  .design-card__face-title   { color: #ffb3b3; }
+.design-card.tone-lilac  .design-card__face-title   { color: #b3d9ff; }
+.design-card.tone-other  .design-card__face-title   { color: #c43b29; }
+
+/* Actions warna */
+.design-card .design-action--primary {
+  background: var(--color-dispatch);
+  color: #f1e6d2;
 }

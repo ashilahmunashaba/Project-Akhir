@@ -34,3 +34,14 @@ npm-debug.log*
 .opencode/opencode.json
 .opencode/opencode.jsonc
 
+.agents/
+.impeccable/
+.opencode/
+docs
+AGENTS.md
+DEPLOYMENT.md
+DESIGN.md
+GLOSSARY.md
+PRODUCT.md
+skills-lock.json
+
